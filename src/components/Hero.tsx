@@ -1,13 +1,14 @@
+import { experiences } from '@/data/experience';
 import Image from 'next/image';
 import { Icon } from './ui/Icon';
 import { Profiles, resume } from './Profiles';
 
 export function Hero() {
   return (
-    <section className="summit">
+    <section className="summit" id="about">
       <Image src="/ridge.webp" alt="" fill priority unoptimized className="landscape" />
       <div className="frame">
-        <p className="role">AI Engineer at Paxel AI</p>
+        <p className="role">{experiences[0].title} at {experiences[0].company}</p>
         <h1>
           Abhijeet
           <br />

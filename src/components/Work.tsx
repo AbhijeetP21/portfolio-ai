@@ -8,7 +8,7 @@ import { Icon } from './ui/Icon';
 
 function ProjectLinks({ links }: { links: NonNullable<(typeof projects)[number]['links']> }) {
   return (
-    <div className="flex flex-wrap items-center gap-5 text-sm">
+    <div className="flex flex-wrap items-center gap-x-5 text-sm">
       {links.writeup && (
         <Link
           href={links.writeup}
@@ -77,7 +77,7 @@ export function Work() {
 
   return (
     <section id="work" className="py-20 border-t border-zinc-200 dark:border-zinc-800/80">
-      <div className="container mx-auto px-6 max-w-5xl">
+      <div id="projects" className="scroll-mt-24 container mx-auto px-6 max-w-5xl">
         <SectionHeading title="Selected work" />
 
         {/* Featured showcases */}
@@ -88,7 +88,7 @@ export function Work() {
               data-reveal
               className="showcase"
             >
-              <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
+              <div className="grid gap-8 lg:grid-cols-2 lg:gap-10 xl:gap-16">
                 <div className="min-w-0">
                   <h3 className="text-2xl md:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-5">
                     {project.title}
