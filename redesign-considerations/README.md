@@ -50,3 +50,7 @@ npm run dev
 ```
 
 Open the localhost address printed by Next.js. Run `npm run build` to check the production build.
+
+## Other studies in this folder
+
+- [Gate](claude-opus-5.5-gate-concept/), built by Claude Opus 5.5: a sales rep's question beside the SQL that runs, with a canal-lock footer. It is a standalone static page with its own screenshots.

@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abhijeet Pachpute · AI engineer</title>
+<meta name="description" content="Abhijeet Pachpute is an AI engineer in Salt Lake City who builds LLM agents that are safe to run on real production data.">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Apply a saved theme before first paint so nothing flashes.
+  // ?theme=light or ?theme=dark forces a theme for one visit (handy for screenshots).
+  try {
+    const q = new URLSearchParams(location.search).get('theme');
+    const t = q === 'light' || q === 'dark' ? q : localStorage.getItem('theme');
+    if (t) document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="menu.css">
+<link rel="stylesheet" href="button.css">
+<link rel="stylesheet" href="site.css">
+<script src="menu.js" defer></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ Opening: the question and the query, joined at the gate ============ -->
+<header class="hero" id="top">
+  <nav class="menu" data-ts-menu aria-label="Main">
+    <a href="#top" rel="home">Abhijeet Pachpute</a>
+    <a href="#paxel" class="l">Work</a>
+    <a href="#experience" class="l">Experience</a>
+    <a href="#projects" class="l">Projects</a>
+    <a href="#research" class="r">Research</a>
+    <a href="https://www.abhijeetpachpute.com/writing" class="r">Writing</a>
+    <a href="#contact" class="r" data-ts-keep>Contact</a>
+  </nav>
+
+  <div class="q-panel" role="group" aria-label="A sales rep's question">
+    <p class="question" data-swap aria-live="polite"><span id="q-text">Which of my accounts dropped the most this quarter?</span></p>
+    <div class="q-controls">
+      <button type="button" class="text-button" id="next-q">Try another question</button>
+      <span class="count" id="q-count">1 of 3</span>
+    </div>
+  </div>
+
+  <div class="sql-panel" id="sql-panel" data-state="pass" aria-labelledby="sql-label">
+    <p class="panel-label" id="sql-label">What the database runs <span>(an illustration with made-up names)</span></p>
+    <pre class="sql" data-swap><code id="sql-code"><span class="k">SELECT</span> account_name, qoq_change
+<span class="k">FROM</span>   <span class="v">scoped.account_quarterly</span>
+<span class="k">WHERE</span>  quarter = <span class="p">$1</span>
+<span class="k">ORDER BY</span> qoq_change
+<span class="k">LIMIT</span>  10;
+<span class="c">-- $1 = '2026-Q4'</span></code></pre>
+    <div class="verdict" data-swap>
+      <p class="status" id="sql-status">Passed the gate</p>
+      <p class="note" id="sql-note">There is no rep filter in the query. The view scopes rows to the signed-in rep inside Postgres, and returns nothing if that context is missing.</p>
+    </div>
+  </div>
+
+  <h1 class="title">I make LLMs safe <span class="nb">to run on real data.</span></h1>
+
+  <div class="context">
+    <p>I'm Abhijeet, an AI engineer at Paxel AI in Salt Lake City. I build agents that answer from governed data, check every query before it runs, and prove their accuracy with evals.</p>
+    <div class="actions">
+      <a class="ts-button" href="mailto:abhijeetsp21@gmail.com">Email me</a>
+      <a class="plain-link" href="https://www.abhijeetpachpute.com/Abhijeet_Pachpute_Resume.pdf">Résumé (PDF)</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ What I build now ============ -->
+  <section class="block paxel" id="paxel" aria-labelledby="paxel-h">
+    <div class="intro">
+      <h2 id="paxel-h">What I'm building at Paxel AI</h2>
+      <p>Paxel AI is a pharma sales intelligence startup. Field reps ask plain-English questions of their own sales data, across more than ten business domains and millions of rows. I built the assistant that answers them, and the layers underneath that keep it honest.</p>
+    </div>
+
+    <figure class="flow">
+      <svg class="flow-wide" viewBox="0 0 1240 300" role="img" aria-label="A question passes through entity resolution, a tool-calling agent, a six-check safety gate and scoped database views, then streams back as an answer. A knowledge layer feeds the agent on every prompt.">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+          <marker id="ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fill-accent"/></marker>
+        </defs>
+        <g class="boxes" font-size="15">
+          <rect x="0.5" y="40.5" width="150" height="84" rx="6"/>
+          <rect x="218.5" y="40.5" width="150" height="84" rx="6"/>
+          <rect x="436.5" y="40.5" width="150" height="84" rx="6"/>
+          <rect x="654.5" y="40.5" width="150" height="84" rx="6" class="gate"/>
+          <rect x="872.5" y="40.5" width="150" height="84" rx="6"/>
+          <rect x="1089.5" y="40.5" width="150" height="84" rx="6"/>
+          <rect x="400.5" y="208.5" width="222" height="76" rx="6" class="soft"/>
+        </g>
+        <g class="t-title" text-anchor="middle">
+          <text x="75" y="76">Question</text>
+          <text x="293" y="76">Entity resolution</text>
+          <text x="511" y="76">Agent</text>
+          <text x="729" y="76" class="t-accent">Safety gate</text>
+          <text x="947" y="76">Scoped views</text>
+          <text x="1164" y="76">Answer</text>
+          <text x="511" y="238">Knowledge layer</text>
+        </g>
+        <g class="t-sub" text-anchor="middle">
+          <text x="75" y="99">from a rep, in</text><text x="75" y="115">plain English</text>
+          <text x="293" y="99">8 entity kinds,</text><text x="293" y="115">5 matching tiers</text>
+          <text x="511" y="99">tool calls write</text><text x="511" y="115">one SQL query</text>
+          <text x="729" y="99">six checks, see</text><text x="729" y="115">the table below</text>
+          <text x="947" y="99">17 views that</text><text x="947" y="115">fail closed</text>
+          <text x="1164" y="99">streamed over</text><text x="1164" y="115">Server-Sent Events</text>
+          <text x="511" y="258">10+ domains of cited rules,</text><text x="511" y="274">compiled to a ~60K-token doc</text>
+        </g>
+        <g class="arrows" stroke="currentColor" stroke-width="1.5" fill="none">
+          <path d="M153 82H214" marker-end="url(#ah)"/>
+          <path d="M371 82H432" marker-end="url(#ah)"/>
+          <path d="M589 82H650" marker-end="url(#ah)"/>
+          <path d="M807 82H868" marker-end="url(#ah-a)" class="stroke-accent"/>
+          <path d="M1025 82H1085" marker-end="url(#ah)"/>
+          <path d="M511 206V129" marker-end="url(#ah)"/>
+        </g>
+        <g class="t-arrow" text-anchor="middle">
+          <text x="184" y="72">names</text>
+          <text x="402" y="72">ids as $1</text>
+          <text x="620" y="72">SQL</text>
+          <text x="838" y="72" class="t-accent">if it passes</text>
+          <text x="1055" y="72">rows</text>
+          <text x="522" y="162" text-anchor="start">in every prompt,</text>
+          <text x="522" y="178" text-anchor="start">98.6% cache hits</text>
+        </g>
+        <g class="t-sub" text-anchor="middle">
+          <text x="947" y="160">Aurora PostgreSQL</text>
+          <text x="947" y="176">behind RDS Proxy</text>
+          <text x="729" y="160">pglast, EXPLAIN,</text>
+          <text x="729" y="176">read-only</text>
+        </g>
+      </svg>
+
+      <svg class="flow-tall" viewBox="0 0 360 690" role="img" aria-label="A question passes through entity resolution, a tool-calling agent, a six-check safety gate and scoped database views, then streams back as an answer. A knowledge layer feeds the agent on every prompt.">
+        <defs>
+          <marker id="ahv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+          <marker id="ahv-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fill-accent"/></marker>
+        </defs>
+        <g class="boxes">
+          <rect x="0.5" y="0.5" width="210" height="64" rx="6"/>
+          <rect x="0.5" y="124.5" width="210" height="64" rx="6"/>
+          <rect x="0.5" y="248.5" width="210" height="64" rx="6"/>
+          <rect x="0.5" y="372.5" width="210" height="64" rx="6" class="gate"/>
+          <rect x="0.5" y="496.5" width="210" height="64" rx="6"/>
+          <rect x="0.5" y="620.5" width="210" height="64" rx="6"/>
+          <rect x="236.5" y="236.5" width="123" height="88" rx="6" class="soft"/>
+        </g>
+        <g class="t-title">
+          <text x="14" y="27">Question</text>
+          <text x="14" y="151">Entity resolution</text>
+          <text x="14" y="275">Agent</text>
+          <text x="14" y="399" class="t-accent">Safety gate</text>
+          <text x="14" y="523">Scoped views</text>
+          <text x="14" y="647">Answer</text>
+          <text x="248" y="262">Knowledge</text>
+          <text x="248" y="280">layer</text>
+        </g>
+        <g class="t-sub">
+          <text x="14" y="48">from a rep, in plain English</text>
+          <text x="14" y="172">8 entity kinds, 5 match tiers</text>
+          <text x="14" y="296">tool calls write one query</text>
+          <text x="14" y="420">six checks, table below</text>
+          <text x="14" y="544">17 views, fail closed</text>
+          <text x="14" y="668">streamed over SSE</text>
+          <text x="248" y="300">10+ domains,</text>
+          <text x="248" y="316">~60K tokens</text>
+        </g>
+        <g stroke="currentColor" stroke-width="1.5" fill="none">
+          <path d="M40 67V120" marker-end="url(#ahv)"/>
+          <path d="M40 191V244" marker-end="url(#ahv)"/>
+          <path d="M40 315V368" marker-end="url(#ahv)"/>
+          <path d="M40 439V492" marker-end="url(#ahv-a)" class="stroke-accent"/>
+          <path d="M40 563V616" marker-end="url(#ahv)"/>
+          <path d="M234 280H215" marker-end="url(#ahv)"/>
+        </g>
+        <g class="t-arrow">
+          <text x="52" y="98">names</text>
+          <text x="52" y="222">ids as $1</text>
+          <text x="52" y="346">SQL</text>
+          <text x="52" y="470" class="t-accent">only if it passes</text>
+          <text x="52" y="594">rows</text>
+          <text x="236" y="348">every prompt,</text>
+          <text x="236" y="364">98.6% cache hits</text>
+        </g>
+      </svg>
+      <figcaption>The path a question takes. The service runs on AWS ECS Fargate, with Aurora PostgreSQL behind RDS Proxy. The model only ever proposes SQL; the gate and the database decide what runs.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ The gate, check by check ============ -->
+  <section class="block gate-table" id="gate" aria-labelledby="gate-h">
+    <h2 id="gate-h">Six checks stand between the model and the data</h2>
+    <p class="lede">I built the gate on Postgres's own parser, pglast, so it reads a query the way the database will. Underneath it, the agent's database role can read the scoped views and nothing else: no base tables, no writes.</p>
+    <ol class="checks">
+      <li>
+        <h3>One statement, and it must be a SELECT</h3>
+        <p>The query is parsed, not pattern-matched. A second statement hidden after a semicolon is refused.</p>
+        <code class="ex"><span>SELECT …; DROP TABLE accounts</span> <b>refused</b></code>
+      </li>
+      <li>
+        <h3>Only allowlisted views and functions</h3>
+        <p>Anything outside the approved list, including system catalogs, is refused before it reaches the database.</p>
+        <code class="ex"><span>FROM pg_catalog.pg_authid</span> <b>refused</b></code>
+      </li>
+      <li>
+        <h3>Names arrive as parameters</h3>
+        <p>The service resolves a name to an id first, then binds it. User text never becomes SQL text.</p>
+        <code class="ex"><span>'Cedar Ridge Medical'</span> <b class="ok">$1 = 48213</b></code>
+      </li>
+      <li>
+        <h3>A cost limit, checked with EXPLAIN</h3>
+        <p>The planner estimates the cost before anything runs. A query over the limit never starts.</p>
+        <code class="ex"><span>unfiltered join over every sale</span> <b>refused</b></code>
+      </li>
+      <li>
+        <h3>Read-only, with a timeout</h3>
+        <p>Every query runs in a read-only transaction with a statement timeout, so a slow query ends instead of piling up.</p>
+        <code class="ex"><span>a query that runs too long</span> <b>cancelled</b></code>
+      </li>
+      <li>
+        <h3>A check after the run</h3>
+        <p>If a query tampered with the session's scoping settings, the results are thrown away before anyone sees them.</p>
+        <code class="ex"><span>set_config('app.rep_id', …)</span> <b>discarded</b></code>
+      </li>
+    </ol>
+    <p class="fineprint">The examples are illustrations of each check.</p>
+  </section>
+
+  <!-- ============ Evals: change of scale ============ -->
+  <section class="block evals" id="evals" aria-labelledby="evals-h">
+    <h2 id="evals-h">Measured by evals, not demos</h2>
+    <div class="big-figure">
+      <p class="figure-number">~90%</p>
+      <p class="figure-words">accuracy across 270 graded turns, counting only answers with no silently wrong number. Each answer is graded value by value against a recorded baseline.</p>
+    </div>
+    <dl class="ledger">
+      <div><dt>80</dt><dd>golden questions, each with a known right answer</dd></div>
+      <div><dt>240</dt><dd>paraphrases of those questions, to catch wording luck</dd></div>
+      <div><dt>~5 s</dt><dd>median response time</dd></div>
+      <div><dt>890+</dt><dd>offline tests behind the eval harness</dd></div>
+      <div><dt>98.6%</dt><dd>prompt-cache hit rate, with the full catalog in every prompt</dd></div>
+      <div><dt>2</dt><dd>extra test sets: multi-turn journeys, and questions the agent has never seen</dd></div>
+    </dl>
+  </section>
+
+  <!-- ============ Experience ============ -->
+  <section class="block experience" id="experience" aria-labelledby="exp-h">
+    <h2 id="exp-h">Where I've worked</h2>
+    <ol class="roles">
+      <li class="role">
+        <p class="when">Jul 2026 to now<span>Salt Lake City, UT</span></p>
+        <div class="what">
+          <h3>AI Engineer, <span>Paxel AI</span></h3>
+          <p>Building the governed LLM agent and intelligence warehouse described above.</p>
+          <details>
+            <summary>More detail</summary>
+            <ul>
+              <li>Mapped 10+ business domains (sales, accounts, contracts, products, GPOs, wholesalers, comp plans, contacts) into one curated, cited knowledge layer. Each numbered rule traces to a data-dictionary section or a source line, and an offline build compiles it into a provider-agnostic doc.</li>
+              <li>Built the tool-calling agent with service-side entity resolution that binds names as parameters instead of SQL literals.</li>
+              <li>Deployed on AWS ECS Fargate with Aurora behind RDS Proxy, streaming answers over Server-Sent Events.</li>
+              <li>Designed 17 Postgres views that enforce tenant and per-rep row scoping (rep, director, admin) and fail closed when session context is missing.</li>
+              <li>Built the SQL safety gate and the eval harness.</li>
+            </ul>
+          </details>
+        </div>
+      </li>
+      <li class="role">
+        <p class="when">Jun 2025 to May 2026<span>Salt Lake City, UT</span></p>
+        <div class="what">
+          <h3>IT Systems &amp; Security Intern, <span>University of Utah, VP for Research</span></h3>
+          <p>Secured endpoints across a research enterprise of more than $650M a year, and lifted compliance by 60%.</p>
+          <details>
+            <summary>More detail</summary>
+            <ul>
+              <li>Automated endpoint management and security workflows with Python, Microsoft Intune, Tanium and BeyondTrust.</li>
+              <li>Built device provisioning pipelines (OS imaging, configuration, full-disk encryption) and onboarded 70+ endpoints.</li>
+              <li>Diagnosed system, identity and network issues across Linux, Windows, macOS, Active Directory and Entra ID, using root-cause analysis to cut repeat incidents.</li>
+            </ul>
+          </details>
+        </div>
+      </li>
+      <li class="role">
+        <p class="when">May to Aug 2025<span>Logan, UT (remote)</span></p>
+        <div class="what">
+          <h3>AI Software Engineer Intern, <span>AVI Human Services</span></h3>
+          <p>Shipped a real-time AI SWOT dashboard over 50,000+ student records in 10 agencies, which cut analysis time by 75%.</p>
+          <details>
+            <summary>More detail</summary>
+            <ul>
+              <li>Built with React, Node.js, Gemini Flash 2.0, Docker and AWS.</li>
+              <li>Designed a LangChain pipeline with the Gemini API and vector embeddings for curriculum content, with a RAG prompt framework that improved relevance by 40%.</li>
+              <li>Built REST APIs with Redis caching and tuned MySQL indexes, keeping median responses under 200 ms under concurrent load.</li>
+              <li>Added alerting and graceful degradation so queries stayed available during partial failures.</li>
+            </ul>
+          </details>
+        </div>
+      </li>
+      <li class="role">
+        <p class="when">Jul 2023 to Feb 2024<span>Pune, India</span></p>
+        <div class="what">
+          <h3>Software Developer Intern, <span>eWarranty Solutions</span></h3>
+          <p>Built a QR-code warranty verification system for 45,000+ products in Java, Kotlin and Spring Boot.</p>
+          <details>
+            <summary>More detail</summary>
+            <ul>
+              <li>Reduced manual errors by 30%.</li>
+              <li>Modeled the analytics pipeline as an async computation graph with CompletableFuture chains over a read-optimized MySQL schema.</li>
+              <li>Cut response time by 40% through query and architecture tuning and HikariCP pooling.</li>
+            </ul>
+          </details>
+        </div>
+      </li>
+      <li class="role">
+        <p class="when">May 2022 to Jul 2023<span>Pune, India</span></p>
+        <div class="what">
+          <h3>Research Assistant, <span>Research &amp; Innovation Cell, RMD Sinhgad</span></h3>
+          <p>Designed research methods, trained students in statistical analysis, and contributed to the publications and patents listed below.</p>
+        </div>
+      </li>
+      <li class="role">
+        <p class="when">Jan to Jul 2022<span>Pune, India</span></p>
+        <div class="what">
+          <h3>Cyber Security Analyst Intern, <span>ShellStrong Technologies</span></h3>
+          <p>Resolved 7 high-priority digital forensics cases and ran vulnerability assessments with Nmap, Wireshark and Metasploit.</p>
+          <details>
+            <summary>More detail</summary>
+            <ul>
+              <li>Recommended mitigations such as MFA, encryption and firewall rule hardening.</li>
+              <li>Reduced issues by 30% and implemented ISO 27001-aligned security protocols.</li>
+            </ul>
+          </details>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ Projects ============ -->
+  <section class="block projects" id="projects" aria-labelledby="proj-h">
+    <h2 id="proj-h">Things I've built on my own</h2>
+
+    <article class="project p-first">
+      <a class="shot" href="https://clipsync.abhijeetpachpute.com/" tabindex="-1" aria-hidden="true">
+        <img src="https://www.abhijeetpachpute.com/projects/clipsync/landing.png" alt="" width="1600" height="1000" loading="lazy" decoding="async">
+      </a>
+      <div class="project-text">
+        <h3>ClipSync</h3>
+        <p>A serverless clipboard that syncs text, files and links across your devices in real time. Row Level Security in Postgres keeps each person's clips private.</p>
+        <p class="stack">Next.js, TypeScript, Supabase, PostgreSQL, Vercel</p>
+        <p class="links"><a href="https://clipsync.abhijeetpachpute.com/">Open the app</a><a href="https://github.com/AbhijeetP21/ClipSync">Code</a><a href="https://www.abhijeetpachpute.com/writing/clipsync">Write-up</a></p>
+      </div>
+    </article>
+
+    <article class="project p-second">
+      <div class="project-text">
+        <h3>Multi-Agent Data Wrangler</h3>
+        <p>Data cleaning modeled as a graph. Separate agents profile a dataset, propose transformations, validate, score and rank them, and recover when a step fails.</p>
+        <p class="stack">Python, Streamlit, Pydantic</p>
+        <p class="links"><a href="https://multi-agent-data-wrangler.streamlit.app/">Try it</a><a href="https://github.com/AbhijeetP21/multi-agent-data-wrangler">Code</a><a href="https://www.abhijeetpachpute.com/writing/multi-agent-data-wrangler">Write-up</a></p>
+      </div>
+      <a class="shot" href="https://multi-agent-data-wrangler.streamlit.app/" tabindex="-1" aria-hidden="true">
+        <img src="https://www.abhijeetpachpute.com/projects/multi-agent-data-wrangler/demo.png" alt="" width="1600" height="1000" loading="lazy" decoding="async">
+      </a>
+    </article>
+
+    <ul class="project-index" aria-label="More projects">
+      <li>
+        <h3>Dinodash</h3>
+        <p>A dinosaur survival game in C++ and Raylib, compiled to WebAssembly so it plays in the browser.</p>
+        <p class="links"><a href="https://abhijeetp21.github.io/Dinodash-play/">Play it</a><a href="https://github.com/AbhijeetP21/Dinodash">Code</a><a href="https://www.abhijeetpachpute.com/writing/dinodash-web-runtime">Write-up</a></p>
+      </li>
+      <li>
+        <h3>Good Bowls</h3>
+        <p>A salad-bowl restaurant app with a custom bowl builder, Stripe checkout, accounts and an admin dashboard. React, Node.js, MongoDB.</p>
+        <p class="links"><a href="https://good-bowls.vercel.app/">Open the app</a><a href="https://github.com/AbhijeetP21/Good_Bowls">Code</a><a href="https://www.abhijeetpachpute.com/writing/good-bowls-ecommerce">Write-up</a></p>
+      </li>
+      <li>
+        <h3>Custom Unix shell</h3>
+        <p>A small shell in C with pipes, redirection, background jobs, <code>&amp;&amp;</code> and <code>||</code>, and history. Built for Operating Systems (CS 5460/6460).</p>
+        <p class="links"><a href="https://github.com/AbhijeetP21/Custom-Unix-Shell">Code</a></p>
+      </li>
+      <li>
+        <h3>AI prompt and RAG toolkit</h3>
+        <p>Ask a CSV questions in plain English. The file is parsed in the browser and answered with lightweight RAG over the Gemini API.</p>
+        <p class="links"><a href="https://www.abhijeetpachpute.com/writing/rag-optimization-techniques">Write-up</a></p>
+      </li>
+    </ul>
+    <p class="more"><a href="https://github.com/AbhijeetP21">Everything else is on GitHub</a></p>
+  </section>
+
+  <!-- ============ Research ============ -->
+  <section class="block research" id="research" aria-labelledby="res-h">
+    <h2 id="res-h">Patents, papers and awards</h2>
+    <div class="research-cols">
+      <div>
+        <h3>Patents and papers</h3>
+        <ul class="refs">
+          <li><p class="ref-title">TASA: Virtual AI Assistant with Multilevel Authentication</p><p class="ref-meta">IEEE paper, ICCUBEA 2023 · <a href="https://ieeexplore.ieee.org/document/10392101/">IEEE Xplore</a></p></li>
+          <li><p class="ref-title">TASA: Virtual Assistant With Face Authentication</p><p class="ref-meta">Indian patent application 202221066577 · <a href="https://iprsearch.ipindia.gov.in/publicsearch">Search IP India</a></p></li>
+          <li><p class="ref-title">Image-Dev: Advanced Text to Image AI Model</p><p class="ref-meta">IEEE paper, PuneCon 2022 · <a href="https://ieeexplore.ieee.org/document/10014718">IEEE Xplore</a></p></li>
+          <li><p class="ref-title">Safety H-Shield: Wearable Security Device</p><p class="ref-meta">Indian patent application 202221048969 · <a href="https://iprsearch.ipindia.gov.in/publicsearch">Search IP India</a></p></li>
+        </ul>
+        <p class="ref-more"><a href="https://scholar.google.com/citations?user=1aG6rS8AAAAJ&amp;hl=en">All citations on Google Scholar</a></p>
+      </div>
+      <div>
+        <h3>Awards</h3>
+        <ul class="refs">
+          <li><p class="ref-title">Best Innovator and Best Cybersecurity Expert</p><p class="ref-meta">Dept. of Computer Engineering, RMDSSOE</p></li>
+          <li><p class="ref-title">Smart India Hackathon 2022, finalist</p><p class="ref-meta">Problem SIH1019</p></li>
+          <li><p class="ref-title">First runner-up</p><p class="ref-meta">Innovation Thinking &amp; Ideation Competition</p></li>
+          <li><p class="ref-title">Ran a cybersecurity awareness program</p><p class="ref-meta">Pune Cyber Police Cell</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Education ============ -->
+  <section class="block education" id="education" aria-labelledby="edu-h">
+    <h2 id="edu-h">Education</h2>
+    <div class="schools">
+      <article>
+        <h3>University of Utah</h3>
+        <p class="degree">MS in Computer Science · GPA 3.7</p>
+        <p class="when-inline">Aug 2024 to May 2026, Salt Lake City</p>
+        <p class="courses">Graduate Algorithms, Operating Systems, Computer Architecture, Security &amp; Privacy, Machine Learning Security, Deep Learning, Neuro-Symbolic Modeling, Managing Data with ML</p>
+      </article>
+      <article>
+        <h3>Savitribai Phule Pune University</h3>
+        <p class="degree">BE in Computer Engineering · GPA 8.7 of 10</p>
+        <p class="when-inline">Jul 2019 to May 2023, Pune</p>
+        <p class="courses">Co-founder and vice president of Meraki. Member of the Research &amp; Innovation Cell and ACE. Studied Japanese for fun.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ Toolkit ============ -->
+  <section class="block toolkit" id="toolkit" aria-labelledby="tool-h">
+    <h2 id="tool-h">Tools I reach for</h2>
+    <div class="tool-cols">
+      <div><h3>Languages</h3><p>Python, Java, C++, Kotlin, TypeScript, JavaScript, SQL, HTML and CSS</p></div>
+      <div><h3>Backend and cloud</h3><p>AWS (ECS Fargate, Aurora, RDS Proxy, EC2, S3, Lambda), Docker, Kubernetes, GitHub Actions, Spring Boot, Node.js, PostgreSQL, MySQL, MongoDB, Redis</p></div>
+      <div><h3>AI and ML</h3><p>Tool-calling agents, evals, RAG, vector embeddings, LangChain, PyTorch, TensorFlow, scikit-learn, OpenCV</p></div>
+      <div><h3>Security</h3><p>Row-level security, least-privilege roles, vulnerability assessment, digital forensics, Wireshark, Nmap, ISO 27001</p></div>
+    </div>
+  </section>
+
+  <!-- ============ Words ============ -->
+  <section class="block words" id="words" aria-labelledby="words-h">
+    <h2 id="words-h">Lines I keep coming back to</h2>
+    <figure class="quote-box">
+      <blockquote><p id="quote" data-swap aria-live="polite">Impatience with actions, patience with results.</p></blockquote>
+      <div class="quote-controls">
+        <button type="button" class="text-button" id="next-quote">Next line</button>
+        <span class="count" id="quote-count">1 of 7</span>
+      </div>
+    </figure>
+  </section>
+
+  <!-- ============ Contact ============ -->
+  <section class="block contact" id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Let's build something that works at scale.</h2>
+    <p class="lede">If it touches production, reliability or security, I'm interested. I'm open to SWE, AI and security roles across the US, and I usually reply within a day.</p>
+    <p class="mail"><a href="mailto:abhijeetsp21@gmail.com">abhijeetsp21@gmail.com</a></p>
+    <p class="contact-actions">
+      <button type="button" class="text-button" id="copy-email" data-email="abhijeetsp21@gmail.com">Copy email address</button>
+      <span class="copy-status" id="copy-status" role="status"></span>
+    </p>
+  </section>
+</main>
+
+<!-- ============ Footer: a canal lock, the oldest working safety gate ============ -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__top">
+      <div>
+        <p class="site-footer__name">Abhijeet Pachpute</p>
+        <p class="site-footer__line">AI engineer in Salt Lake City. I build LLM systems that only let safe queries through.</p>
+      </div>
+      <nav class="site-footer__nav" aria-label="Footer">
+        <div><p class="site-footer__group" id="fg-1">This page</p>
+          <ul aria-labelledby="fg-1"><li><a href="#paxel">Work</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#research">Research</a></li></ul></div>
+        <div><p class="site-footer__group" id="fg-2">Read</p>
+          <ul aria-labelledby="fg-2"><li><a href="https://www.abhijeetpachpute.com/writing">Writing</a></li><li><a href="https://www.abhijeetpachpute.com/Abhijeet_Pachpute_Resume.pdf">Résumé (PDF)</a></li><li><a href="https://scholar.google.com/citations?user=1aG6rS8AAAAJ&amp;hl=en">Google Scholar</a></li></ul></div>
+        <div><p class="site-footer__group" id="fg-3">Reach me</p>
+          <ul aria-labelledby="fg-3"><li><a href="mailto:abhijeetsp21@gmail.com">Email</a></li><li><a href="https://linkedin.com/in/abhijeet-pachpute/">LinkedIn</a></li><li><a href="https://github.com/AbhijeetP21">GitHub</a></li></ul></div>
+      </nav>
+    </div>
+    <div class="site-footer__legal">
+      <p>© 2026 Abhijeet Pachpute</p>
+      <p><button type="button" class="theme-toggle" id="theme-toggle">Switch to dark mode</button></p>
+    </div>
+  </div>
+
+  <svg class="site-footer__scene" viewBox="0 0 1440 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="lk-water" width="180" height="22" patternUnits="userSpaceOnUse"><path d="M6 5h64M96 5h18M40 16h50M128 16h36" class="ink-stroke" stroke-width="1.3"/></pattern>
+      <pattern id="lk-water-low" width="150" height="20" patternUnits="userSpaceOnUse"><path d="M20 5h46M92 5h14M0 15h22M60 15h58" class="ink-stroke" stroke-width="1.2"/></pattern>
+      <linearGradient id="lk-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient>
+      <mask id="lk-water-mask" maskUnits="userSpaceOnUse" x="0" y="340" width="1440" height="140"><rect x="0" y="340" width="1440" height="140" fill="url(#lk-fade)"/></mask>
+      <pattern id="lk-stone" width="36" height="18" patternUnits="userSpaceOnUse"><path d="M0 .5h36M0 9.5h36M.5 0v9M18.5 9v9" class="ink-stroke" stroke-width="1.1" fill="none"/></pattern>
+      <pattern id="lk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><path d="M0 3h6" class="ink-stroke" stroke-width="1"/></pattern>
+    </defs>
+
+    <!-- Far ridge: the Wasatch, quiet -->
+    <path class="ink-stroke ridge" fill="none" stroke-width="1.3" d="M0 292 L90 270 L150 280 L230 238 L300 262 L380 226 L440 250 L520 214 L590 246 L660 232 L720 258 L800 220 L870 242 L940 210 L1010 240 L1090 222 L1160 252 L1240 230 L1320 256 L1440 236"/>
+    <path class="ridge" fill="url(#lk-hatch)" d="M230 238 L300 262 L250 262 Z M520 214 L590 246 L540 246 Z M940 210 L1010 240 L960 240 Z M800 220 L870 242 L820 242 Z"/>
+
+    <!-- Ground line and the two water levels -->
+    <path class="ink-stroke" stroke-width="2" d="M0 330H1440"/>
+    <g mask="url(#lk-water-mask)">
+      <rect x="0" y="398" width="560" height="82" fill="url(#lk-water-low)"/>
+      <rect x="940" y="352" width="500" height="128" fill="url(#lk-water)"/>
+      <rect x="600" y="398" width="300" height="82" fill="url(#lk-water-low)"/>
+    </g>
+    <path class="ink-stroke" stroke-width="1.6" d="M0 392H560M940 346H1440"/>
+
+    <!-- Lock walls, stone -->
+    <rect x="560" y="330" width="40" height="150" fill="url(#lk-stone)" class="ink-stroke" stroke-width="1.6"/>
+    <rect x="900" y="330" width="40" height="150" fill="url(#lk-stone)" class="ink-stroke" stroke-width="1.6"/>
+    <path class="ink-stroke" stroke-width="4" d="M554 330h52M894 330h52"/>
+
+    <!-- Chamber water, at the low level: the boat is waiting to rise -->
+    <path class="ink-stroke" stroke-width="1.6" d="M600 392H900"/>
+
+    <!-- Lower gate (open side) and upper gate (closed) with balance beams -->
+    <rect x="596" y="300" width="10" height="180" class="ink-fill"/>
+    <path class="ink-stroke" stroke-width="7" stroke-linecap="round" d="M601 304 L470 292"/>
+    <path class="ink-stroke" stroke-width="2" d="M486 293v37"/>
+    <rect x="894" y="300" width="10" height="180" class="ink-fill"/>
+    <path class="ink-stroke" stroke-width="7" stroke-linecap="round" d="M899 304 L1030 292"/>
+    <path class="ink-stroke" stroke-width="2" d="M1014 293v37"/>
+
+    <!-- The boat, in the chamber -->
+    <path class="paper-fill ink-stroke" stroke-width="2" stroke-linejoin="round" d="M650 392 L660 410 H834 L848 392 Z"/>
+    <path class="paper-fill ink-stroke" stroke-width="2" d="M690 392 V368 H800 V392"/>
+    <g class="ink-fill"><rect x="702" y="374" width="12" height="9" rx="1.5"/><rect x="726" y="374" width="12" height="9" rx="1.5"/><rect x="750" y="374" width="12" height="9" rx="1.5"/><rect x="774" y="374" width="12" height="9" rx="1.5"/></g>
+    <path class="ink-stroke" stroke-width="2" d="M812 392V356"/>
+    <path fill="url(#lk-hatch)" d="M660 410 L652 396 H846 L834 410 Z"/>
+
+    <!-- Signal post by the upper gate: the one light -->
+    <path class="ink-stroke" stroke-width="2.4" d="M960 330V250"/>
+    <rect x="948" y="226" width="24" height="30" rx="3" class="paper-fill ink-stroke" stroke-width="2"/>
+    <circle cx="960" cy="241" r="6.5" class="accent-fill"/>
+
+    <!-- Lock keeper's hut, upper bank (hidden on phones, where it would be cropped) -->
+    <g class="hut">
+    <path class="paper-fill ink-stroke" stroke-width="2" stroke-linejoin="round" d="M1110 330V290H1180V330M1100 292L1145 262L1190 292"/>
+    <path fill="url(#lk-hatch)" d="M1104 290L1145 264L1186 290Z"/>
+    <rect x="1132" y="304" width="16" height="26" class="ink-fill"/>
+    </g>
+  </svg>
+</footer>
+</body>
+</html>
