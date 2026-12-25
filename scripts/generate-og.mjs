@@ -78,7 +78,7 @@ const card = el(
       el(
         'div',
         { display: 'flex', fontSize: '28px', fontWeight: 500, color: zinc400, marginTop: '36px' },
-        'Abhijeet Sandip Pachpute · AI Engineer · MS CS, University of Utah'
+        'Abhijeet Sandip Pachpute · Software Engineer (AI) · MS CS, University of Utah'
       ),
     ]),
 
