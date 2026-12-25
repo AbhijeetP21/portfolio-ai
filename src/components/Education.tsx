@@ -16,11 +16,11 @@ export function Education() {
   return (
     <section id="education" className="py-20 border-t border-zinc-200 dark:border-zinc-800/80">
       <div className="container mx-auto px-6 max-w-5xl">
-        <SectionHeading index="06" label="Education" title="Education" />
+        <SectionHeading title="Education" />
 
         <div className="grid md:grid-cols-2 gap-6">
           <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 p-8">
-            <div className="flex items-baseline justify-between gap-4 mb-1">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-1">
               <h3 className="font-semibold text-zinc-950 dark:text-zinc-50">University of Utah</h3>
               <span className="font-mono text-sm text-zinc-600 dark:text-zinc-400 shrink-0">2024 – 2026</span>
             </div>
@@ -36,7 +36,7 @@ export function Education() {
           </div>
 
           <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 p-8">
-            <div className="flex items-baseline justify-between gap-4 mb-1">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-1">
               <h3 className="font-semibold text-zinc-950 dark:text-zinc-50">Savitribai Phule Pune University</h3>
               <span className="font-mono text-sm text-zinc-600 dark:text-zinc-400 shrink-0">2019 – 2023</span>
             </div>

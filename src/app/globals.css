@@ -2,15 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Google Fonts loaded via <link> in layout.tsx for better performance */
 
 /* --- Theme variables --- */
 :root {
   --scroll-track: #f4f4f5;
   --scroll-thumb: #d4d4d8;
   --scroll-thumb-hover: #a1a1aa;
-  --interaction-border: #059669;
-  --interaction-tint: rgba(5, 150, 105, 0.045);
+  --interaction-border: #2459bb;
+  --interaction-tint: rgba(36, 89, 187, 0.045);
   --interaction-shadow: 0 12px 28px -16px rgba(24, 24, 27, 0.22);
 }
 
@@ -18,12 +17,12 @@
   --scroll-track: #0a0a0c;
   --scroll-thumb: #27272a;
   --scroll-thumb-hover: #3f3f46;
-  --interaction-border: #34d399;
-  --interaction-tint: rgba(52, 211, 153, 0.055);
+  --interaction-border: #8ebaff;
+  --interaction-tint: rgba(142, 186, 255, 0.055);
   --interaction-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.65);
 }
 
-/* Shared feedback keeps the zinc / emerald palette in both themes.
+/* Shared feedback keeps the ink / blue palette in both themes.
    Individual translate composes with the existing scroll-reveal transform. */
 .interactive-button {
   transition: translate 180ms ease, box-shadow 180ms ease,
@@ -109,7 +108,7 @@
 
 /* Gradient Text */
 .text-gradient {
-  background: linear-gradient(to right, #818cf8, #34d399);
+  background: linear-gradient(to right, #818cf8, #8ebaff);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -273,21 +272,21 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid #10b981;
+  outline: 2px solid var(--interaction-border);
   outline-offset: 2px;
   border-radius: 4px;
 }
 
 /* Specific focus styles for rounded elements */
 .rounded-full:focus-visible {
-  outline: 2px solid #10b981;
+  outline: 2px solid var(--interaction-border);
   outline-offset: 3px;
 }
 
 /* Focus styles for cards and glass surfaces */
 .glass-surface:focus-visible,
 .tilt-card:focus-visible {
-  outline: 2px solid #10b981;
+  outline: 2px solid var(--interaction-border);
   outline-offset: 2px;
 }
 
@@ -295,7 +294,7 @@ select:focus-visible,
 .skip-link {
   position: absolute;
   left: 0;
-  background: #10b981;
+  background: #164ca7;
   color: white;
   padding: 8px 16px;
   z-index: 100;

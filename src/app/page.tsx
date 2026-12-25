@@ -1,5 +1,6 @@
 'use client';
 
+import './portfolio.css';
 import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/Hero';
 import { Work } from '@/components/Work';
@@ -24,7 +25,7 @@ export default function Home() {
         Skip to main content
       </a>
       <Navbar />
-      <main id="main-content">
+      <main id="main-content" className="portfolio">
         <Hero />
         <Work />
         <NowBuilding />
@@ -33,15 +34,9 @@ export default function Home() {
         <SkillsMatrix />
         <Education />
         <Principles />
-        <Contact />
       </main>
       <Toast />
-      <footer className="py-10 border-t border-zinc-200 dark:border-zinc-800/80">
-        <div className="container mx-auto px-6 max-w-5xl flex flex-col sm:flex-row justify-between gap-2 font-mono text-sm text-zinc-600 dark:text-zinc-400">
-          <p>&copy; {new Date().getFullYear()} Abhijeet Sandip Pachpute</p>
-          <p>United States</p>
-        </div>
-      </footer>
+      <Contact />
     </ToastProvider>
   );
 }

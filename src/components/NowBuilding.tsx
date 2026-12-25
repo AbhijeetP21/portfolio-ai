@@ -10,12 +10,7 @@ export function NowBuilding() {
   return (
     <section id="building" className="py-20 border-t border-zinc-200 dark:border-zinc-800/80">
       <div className="container mx-auto px-6 max-w-5xl">
-        <SectionHeading
-          index="02"
-          label="Now building"
-          title="In progress"
-          description="Active builds, shown as they are rather than as finished products."
-        />
+        <SectionHeading title="Now building" />
 
         <div className={`grid gap-6 ${inProgress.length > 1 ? 'md:grid-cols-2' : 'max-w-2xl'}`}>
           {inProgress.map((project) => (

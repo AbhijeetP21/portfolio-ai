@@ -12,10 +12,7 @@ export function SkillsMatrix() {
     <section id="skills" className="py-20 border-t border-zinc-200 dark:border-zinc-800/80">
       <div className="container mx-auto px-6 max-w-5xl">
         <SectionHeading
-          index="05"
-          label="Skills"
-          title="What I work with"
-          description="Grouped by what the role needs, tiered by honest depth instead of a wall of logos."
+          title="Technical skills"
         />
 
         <div className="grid md:grid-cols-3 gap-10">
@@ -46,7 +43,7 @@ export function SkillsMatrix() {
         </div>
 
         <p className="mt-8 font-mono text-sm text-zinc-600 dark:text-zinc-400">
-          ●●● use daily &nbsp;·&nbsp; ●●○ comfortable shipping &nbsp;·&nbsp; ●○○ have used, would ramp fast
+          ●●● use daily &nbsp;·&nbsp; ●●○ comfortable shipping &nbsp;·&nbsp; ●○○ have used
         </p>
       </div>
     </section>
