@@ -1,89 +1,31 @@
+import Image from 'next/image';
 import { Icon } from './ui/Icon';
+import { Profiles, resume } from './Profiles';
 
 export function Hero() {
   return (
-    <section className="pt-40 pb-24">
-      <div className="container mx-auto px-6 max-w-5xl">
-        {/* Status line — links to the in-progress work */}
-        <a
-          href="#building"
-          className="inline-flex items-center gap-2.5 font-mono text-sm text-zinc-600 dark:text-zinc-400 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-10"
-        >
-          <span className="relative flex h-1.5 w-1.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60"></span>
-            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
-          </span>
-          building now: healthcare-rag
-        </a>
-
-        <h1 className="text-4xl md:text-6xl font-semibold tracking-tight leading-[1.08] text-zinc-950 dark:text-zinc-50 mb-6">
-          I build AI systems
+    <section className="summit">
+      <Image src="/ridge.webp" alt="" fill priority unoptimized className="landscape" />
+      <div className="frame">
+        <p className="role">AI Engineer at Paxel AI</p>
+        <h1>
+          Abhijeet
           <br />
-          <span className="text-zinc-500 dark:text-zinc-400">that hold up in production.</span>
+          Pachpute<span>.</span>
         </h1>
-
-        <p className="text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed mb-6">
-          I&apos;m <span className="text-zinc-950 dark:text-zinc-100 font-medium">Abhijeet Sandip Pachpute</span>, an AI engineer at Paxel AI. I ship LLM systems end to end (retrieval, agents, evals) plus the backend engineering that keeps them reliable.
+        <p className="intro">
+          I build AI agents, retrieval systems, and the backend services that keep them running in
+          production.
         </p>
-
-        <p className="font-mono text-sm text-zinc-600 dark:text-zinc-400 mb-10">
-          MS CS, University of Utah (May 2026, GPA 3.7) · 2 IEEE publications · 3 filed patents
-        </p>
-
-        <div className="flex flex-wrap items-center gap-4 mb-12">
-          <a
-            href="#work"
-            className="interactive-button inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-950 text-zinc-50 dark:bg-zinc-50 dark:text-zinc-950 text-sm font-medium"
-          >
-            View work
-            <Icon name="arrow-right" size={14} />
+        <div className="actions">
+          <a href="#work" className="action primary interactive-button">
+            View work <Icon name="arrow-right" size={17} />
           </a>
-          <a
-            href="/Abhijeet_Pachpute_Resume.pdf"
-            target="_blank"
-            className="interactive-button inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-zinc-300 dark:border-zinc-700 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:border-zinc-500 dark:hover:border-zinc-500"
-          >
-            Resume
-            <Icon name="download" size={14} />
+          <a href={resume} target="_blank" rel="noopener" className="action interactive-button">
+            Résumé <Icon name="download" size={16} />
           </a>
         </div>
-
-        <div className="flex flex-wrap items-center gap-6 text-sm text-zinc-600 dark:text-zinc-400">
-          <a
-            href="mailto:abhijeetsp21@gmail.com"
-            className="inline-flex items-center gap-2 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
-          >
-            <Icon name="mail" size={15} />
-            Email
-          </a>
-          <a
-            href="https://linkedin.com/in/abhijeet-pachpute/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
-          >
-            <Icon name="linkedin" size={15} />
-            LinkedIn
-          </a>
-          <a
-            href="https://github.com/AbhijeetP21"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
-          >
-            <Icon name="github" size={15} />
-            GitHub
-          </a>
-          <a
-            href="https://scholar.google.com/citations?user=1aG6rS8AAAAJ&hl=en"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
-          >
-            <Icon name="scholar" size={15} />
-            Scholar
-          </a>
-        </div>
+        <Profiles compact />
       </div>
     </section>
   );

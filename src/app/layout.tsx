@@ -1,20 +1,19 @@
 import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 import { Analytics } from '@vercel/analytics/react';
 import { ThemeProvider } from 'next-themes';
 import './globals.css';
 
-// Optimized font loading via next/font (self-hosted, no external requests)
-const inter = Inter({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-inter',
+const manrope = localFont({
+  src: '../fonts/manrope-latin-wght-normal.woff2',
+  variable: '--font-sans',
+  weight: '200 800',
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  display: 'swap',
+const jetbrainsMono = localFont({
+  src: '../fonts/jetbrains-mono-latin-wght-normal.woff2',
   variable: '--font-mono',
+  weight: '100 800',
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
@@ -121,7 +120,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" suppressHydrationWarning className={`scroll-smooth ${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${manrope.variable} ${jetbrainsMono.variable}`}>
       <head>
         <script
           type="application/ld+json"
@@ -134,7 +133,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
         <link rel="manifest" href="/favicon/site.webmanifest" />
       </head>
-      <body className="bg-[#fafaf9] text-zinc-900 dark:bg-[#0a0a0c] dark:text-zinc-300 selection:bg-emerald-500/25 antialiased overflow-x-hidden">
+      <body className="bg-[#fffdf8] text-zinc-900 dark:bg-[#0a1426] dark:text-zinc-300 selection:bg-emerald-500/25 antialiased overflow-x-hidden">
         <ThemeProvider attribute="class" defaultTheme="light">
           {children}
         </ThemeProvider>

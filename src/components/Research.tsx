@@ -7,10 +7,8 @@ export function Research() {
     <section id="research" className="py-20 border-t border-zinc-200 dark:border-zinc-800/80">
       <div className="container mx-auto px-6 max-w-5xl">
         <SectionHeading
-          index="04"
-          label="Research"
           title="Publications & patents"
-          description="Peer-reviewed publications and filed patents from undergraduate research in applied AI and security."
+          description="Two IEEE publications and three patent applications from my undergraduate research in applied AI and security."
         />
 
         <div className="grid md:grid-cols-2 gap-12">

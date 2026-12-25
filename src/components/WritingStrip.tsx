@@ -20,8 +20,6 @@ export function WritingStrip() {
     <section id="writing" className="py-20 border-t border-zinc-200 dark:border-zinc-800/80">
       <div className="container mx-auto px-6 max-w-5xl">
         <SectionHeading
-          index="05"
-          label="Writing"
           title="Recent writing"
           description="Technical deep-dives on the projects above: architecture decisions, tradeoffs, and postmortems."
         />

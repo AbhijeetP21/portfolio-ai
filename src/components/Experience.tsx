@@ -6,17 +6,14 @@ export function Experience() {
     <section id="experience" className="py-20 border-t border-zinc-200 dark:border-zinc-800/80">
       <div className="container mx-auto px-6 max-w-5xl">
         <SectionHeading
-          index="03"
-          label="Experience"
-          title="Where I've worked"
-          description="AI engineering, security, and backend systems across startup, internship, and research roles."
+          title="Experience"
         />
 
         <div>
           {experiences.map((exp) => (
             <div
               key={`${exp.company}-${exp.date}`}
-              className="grid md:grid-cols-[200px,1fr] gap-2 md:gap-10 py-8 border-t border-zinc-200 dark:border-zinc-800 last:border-b"
+              className="grid md:grid-cols-[1fr,3fr] gap-2 md:gap-10 py-8 border-t border-zinc-200 dark:border-zinc-800 last:border-b"
             >
               <div>
                 <p className="font-mono text-sm text-zinc-600 dark:text-zinc-400">{exp.date}</p>

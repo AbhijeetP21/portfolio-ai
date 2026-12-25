@@ -1,4 +1,4 @@
-import type { Config } from 'tailwindcss'
+import type { Config } from 'tailwindcss';
 
 const config: Config = {
   content: [
@@ -10,12 +10,37 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-inter)', 'Inter', 'sans-serif'],
+        sans: ['var(--font-sans)', 'Arial', 'sans-serif'],
         mono: ['var(--font-mono)', 'JetBrains Mono', 'monospace'],
       },
       colors: {
-        // The writing pages still use slate/primary classes; remap them to the
-        // homepage's zinc + emerald palette so the whole site reads as one product.
+        // Preserve existing utility names across the portfolio and writing archive.
+        emerald: {
+          50: '#eef5ff',
+          100: '#dbeafe',
+          200: '#bed6ff',
+          300: '#a9caff',
+          400: '#8ebaff',
+          500: '#407be0',
+          600: '#2459bb',
+          700: '#164ca7',
+          800: '#143d84',
+          900: '#16376b',
+          950: '#102247',
+        },
+        zinc: {
+          50: '#fffdf8',
+          100: '#f3f4f6',
+          200: '#dce0e5',
+          300: '#c4cbd5',
+          400: '#a6b4ca',
+          500: '#596b82',
+          600: '#45556b',
+          700: '#32415b',
+          800: '#25344d',
+          900: '#142440',
+          950: '#0d203f',
+        },
         slate: {
           50: '#fafafa',
           100: '#f4f4f5',
@@ -30,8 +55,8 @@ const config: Config = {
           900: '#18181b',
           950: '#0a0a0c',
         },
-        primary: { 400: '#34d399', 500: '#10b981', 600: '#059669' },
-        accent: { 400: '#34d399', 500: '#10b981' }
+        primary: { 400: '#8ebaff', 500: '#407be0', 600: '#2459bb' },
+        accent: { 400: '#8ebaff', 500: '#407be0' },
       },
       animation: {
         blob: 'blob 7s infinite',
@@ -52,10 +77,10 @@ const config: Config = {
         floaty: {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-8px)' },
-        }
-      }
+        },
+      },
     },
   },
   plugins: [],
-}
-export default config
+};
+export default config;

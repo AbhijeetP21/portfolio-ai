@@ -48,9 +48,9 @@ function ProjectVisual({ visual, title }: { visual: NonNullable<Project['visual'
   return (
     <figure className="min-w-0 self-start rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 overflow-hidden">
       {visual.kind === 'screenshot' ? (
-        <a href={visual.src} target="_blank" rel="noopener noreferrer" className="block p-3" aria-label={`Open ${title} screenshot full size (new tab)`}>
+        <a href={visual.src} target="_blank" rel="noopener noreferrer" className="block p-2" aria-label={`Open ${title} screenshot full size (new tab)`}>
           <Image src={visual.src} alt={visual.alt} width={visual.width} height={visual.height}
-            sizes="(min-width: 1024px) 274px, (min-width: 768px) 750px, 100vw"
+            sizes="(min-width: 1024px) 540px, (min-width: 768px) 750px, 100vw"
             className="w-full h-auto rounded-md border border-zinc-200 dark:border-zinc-800" />
         </a>
       ) : (
@@ -78,24 +78,19 @@ export function Work() {
   return (
     <section id="work" className="py-20 border-t border-zinc-200 dark:border-zinc-800/80">
       <div className="container mx-auto px-6 max-w-5xl">
-        <SectionHeading
-          index="01"
-          label="Work"
-          title="Featured projects"
-          description="Shipped systems with writeups covering the architecture decisions and tradeoffs behind them."
-        />
+        <SectionHeading title="Selected work" />
 
         {/* Featured showcases */}
-        <div className="space-y-6 mb-16">
+        <div className="showcases mb-16">
           {featured.map((project) => (
             <article
               key={project.title}
               data-reveal
-              className="interactive-card rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-8 md:p-10"
+              className="showcase"
             >
-              <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr),300px] lg:gap-10">
+              <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
                 <div className="min-w-0">
-                  <h3 className="text-xl md:text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-5">
+                  <h3 className="text-2xl md:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 mb-5">
                     {project.title}
                   </h3>
                   {project.outcome && (
@@ -138,7 +133,7 @@ export function Work() {
           ))}
         </div>
 
-        {/* Compact grid for the rest */}
+        <h3 className="text-2xl font-bold tracking-tight mb-6">More projects</h3>
         <div className="grid sm:grid-cols-2 gap-px bg-zinc-200 dark:bg-zinc-800 rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800">
           {rest.map((project) => (
             <article key={project.title} className="interactive-card interactive-card-flat bg-white dark:bg-zinc-950 p-7 flex flex-col gap-3">

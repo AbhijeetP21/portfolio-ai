@@ -1,84 +1,49 @@
 'use client';
 
+import Image from 'next/image';
 import { useToast } from '@/contexts/ToastContext';
-import { SectionHeading } from './ui/SectionHeading';
+import { Profiles, email, resume } from './Profiles';
 import { Icon } from './ui/Icon';
 
 export function Contact() {
   const { displayToast } = useToast();
-
-  const copyEmail = () => {
-    navigator.clipboard
-      .writeText('abhijeetsp21@gmail.com')
-      .then(() => displayToast('Email copied to clipboard'))
-      .catch(() => displayToast('Failed to copy email'));
-  };
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(email);
+      displayToast('Email copied to clipboard');
+    } catch {
+      displayToast('Copy unavailable. Select the email address to copy it.');
+    }
+  }
 
   return (
-    <section id="contact" className="py-24 border-t border-zinc-200 dark:border-zinc-800/80">
-      <div className="container mx-auto px-6 max-w-5xl">
-        <SectionHeading
-          index="08"
-          label="Contact"
-          title="Let's talk"
-          description="I'm looking for AI engineer, ML engineer, and full-stack SWE roles. If you're building something real, I'd like to hear about it. I usually respond within 24 hours."
-        />
-
-        <div className="flex flex-wrap items-center gap-4">
-          <a
-            href="mailto:abhijeetsp21@gmail.com"
-            className="interactive-button inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-950 text-zinc-50 dark:bg-zinc-50 dark:text-zinc-950 text-sm font-medium"
-          >
-            <Icon name="mail" size={14} />
-            abhijeetsp21@gmail.com
-          </a>
-          <button
-            onClick={copyEmail}
-            className="interactive-button inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-zinc-300 dark:border-zinc-700 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:border-zinc-500 dark:hover:border-zinc-500"
-          >
-            <Icon name="copy" size={14} />
-            Copy email
+    <footer id="contact">
+      <div className="frame">
+        <h2>
+          Let’s talk<span>.</span>
+        </h2>
+        <p>
+          I’m open to AI, machine learning, and full-stack engineering roles. I usually reply within 24
+          hours.
+        </p>
+        <div className="address">
+          <a href={'mailto:' + email}>{email}</a>
+          <button aria-label="Copy email" title="Copy email" onClick={copyEmail}>
+            <Icon name="copy" size={18} />
           </button>
         </div>
-
-        <div className="flex flex-wrap items-center gap-6 mt-10 text-sm text-zinc-500 dark:text-zinc-400">
-          <a
-            href="https://linkedin.com/in/abhijeet-pachpute/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
-          >
-            <Icon name="linkedin" size={15} />
-            LinkedIn
+        <nav aria-label="Footer">
+          <Profiles />
+          <a href={resume} target="_blank" rel="noopener">
+            Résumé <Icon name="download" size={15} />
           </a>
-          <a
-            href="https://github.com/AbhijeetP21"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
-          >
-            <Icon name="github" size={15} />
-            GitHub
+          <a href="#main-content">
+            Back to top <Icon name="arrow-right" className="-rotate-90" size={16} />
           </a>
-          <a
-            href="https://scholar.google.com/citations?user=1aG6rS8AAAAJ&hl=en"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
-          >
-            <Icon name="scholar" size={15} />
-            Google Scholar
-          </a>
-          <a
-            href="/Abhijeet_Pachpute_Resume.pdf"
-            target="_blank"
-            className="inline-flex items-center gap-2 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
-          >
-            <Icon name="download" size={15} />
-            Resume
-          </a>
-        </div>
+        </nav>
+        <small>© {new Date().getFullYear()} Abhijeet Sandip Pachpute · United States</small>
       </div>
-    </section>
+      <Image src="/lake.webp" alt="" width={2172} height={724} unoptimized className="landscape" />
+    </footer>
   );
 }

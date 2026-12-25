@@ -15,9 +15,7 @@ export function Principles() {
     <section id="principles" className="py-20 border-t border-zinc-200 dark:border-zinc-800/80">
       <div className="container mx-auto px-6 max-w-5xl">
         <SectionHeading
-          index="07"
-          label="Principles"
-          title="Words I live by"
+          title="Principles"
           description="A few lines I keep coming back to, at work and outside of it."
         />
 
