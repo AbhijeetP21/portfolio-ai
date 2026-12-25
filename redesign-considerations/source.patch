@@ -1,0 +1,191 @@
+diff --git a/src/app/globals.css b/src/app/globals.css
+index 134482a..f8f57cd 100644
+--- a/src/app/globals.css
++++ b/src/app/globals.css
+@@ -334,3 +334,56 @@ html {
+     transition-duration: 0.01ms !important;
+   }
+ }
++
++/* Portfolio — editorial typography and mathematical illustrations */
++.portfolio, .landscape { --ink:#092e26; --accent:#007657; --rule:#cbdad2; }
++.dark .portfolio { --ink:#eef9f3; --accent:#63e6b8; --rule:#254139; }
++.portfolio { background:#fafbf6; color:var(--ink) }
++.dark .portfolio { background:#081713 }
++.portfolio .container,header:has(+ nav) .container,header nav.container,.landscape .container { max-width:1180px }
++.portfolio section { border-color:var(--rule); scroll-margin-top:64px }
++.intro { padding-top:clamp(110px,9vw,160px) }
++.intro-grid { display:grid; grid-template-columns:1.15fr 1fr; align-items:center; gap:2rem; padding-bottom:4rem }
++.kicker,.credentials { font: 500 13px/1.6 var(--font-mono),monospace; color:var(--accent) }
++.kicker {letter-spacing:.1em;margin-bottom:20px}
++.intro h1,.portfolio section h2,.landscape p { font-family:Georgia,serif; font-weight:400; letter-spacing:-.052em; color:var(--ink); line-height:1.02 }
++.intro h1 { font-size:clamp(60px,6.35vw,92px) }
++.intro em {color:var(--accent)}
++.summary {font-size:clamp(17px,1.33vw,20px);line-height:1.6;max-width:48ch;margin:24px 0 30px;text-wrap:pretty}
++.sculpture {aspect-ratio:1.06;background:url(/manifold.svg) center/contain no-repeat}
++.credentials {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--ink);padding-block:21px;position:relative}
++.credentials:before {content:'';position:absolute;top:0;left:24px;right:24px;border-top:1px solid var(--rule)}
++.credentials span {display:inline-block;width:8px;height:8px;border-radius:50%;background:#09ae78;margin-right:10px}
++.credentials a:hover,.landscape a:hover {text-decoration:underline;text-underline-offset:5px}
++.portfolio section h2 {font-size:clamp(42px,4.5vw,68px)}
++.portfolio section h2+p {font-size:17px;max-width:56ch}
++.portfolio .interactive-button {border-radius:30px;padding:13px 24px}
++.intro .interactive-button:first-child,#contact .interactive-button:first-child {background:var(--ink);color:#fafbf6}
++.dark .intro .interactive-button:first-child,.dark #contact .interactive-button:first-child {color:#08241e}
++#work .interactive-card {background:transparent;border:0;border-radius:0;border-top:1px solid var(--rule);padding:40px 0;margin:0;box-shadow:none;translate:none}
++#work h3 {font-size:clamp(23px,2vw,32px);letter-spacing:-.045em}
++#work figure {border-radius:8px}
++#contact {padding-block:76px}
++.landscape {background:#042d28;color:#dcfff1;padding:72px 0 0}
++.landscape .container,.landscape nav {display:flex;justify-content:space-between;gap:clamp(40px,8vw,130px)}
++.landscape p {color:#f2fff9;font-size:clamp(32px,3.2vw,50px);margin-bottom:16px}
++.landscape small {color:#add2c7;font:14px var(--font-mono),monospace}
++.landscape a {display:flex;align-items:center;min-height:44px}
++.landscape:after {display:block;content:'';height:max(195px,22.81vw);background:url(/terrain.svg) center bottom/cover no-repeat}
++.portfolio a:focus-visible,.landscape a:focus-visible {outline:2px solid currentColor;outline-offset:4px}
++@media(max-width:950px){
++ .intro-grid{grid-template-columns:1.32fr 1fr;gap:10px}
++ .credentials{font-size:12px}
++}
++@media(max-width:760px){
++ .intro-grid {grid-template-columns:1fr;padding-bottom:22px}
++ .intro h1 {font-size:clamp(41px,12.35vw,72px)}
++ .intro {padding-top:100px}
++ .summary{margin:18px 0 24px}
++ .sculpture{width:min(82%,340px);margin:14px auto 0}
++ .credentials,.landscape .container{flex-direction:column;align-items:flex-start}
++ .landscape {padding-top:48px}
++ .landscape nav {width:100%;justify-content:flex-start;gap:20%}
++ .portfolio section:not(.intro){padding-block:52px}
++ #contact .interactive-button{padding-inline:15px}
++}
+diff --git a/src/app/page.tsx b/src/app/page.tsx
+index 01d68a0..0012161 100644
+--- a/src/app/page.tsx
++++ b/src/app/page.tsx
+@@ -24,7 +24,7 @@ export default function Home() {
+         Skip to main content
+       </a>
+       <Navbar />
+-      <main id="main-content">
++      <main id="main-content" className="portfolio">
+         <Hero />
+         <Work />
+         <NowBuilding />
+@@ -36,10 +36,16 @@ export default function Home() {
+         <Contact />
+       </main>
+       <Toast />
+-      <footer className="py-10 border-t border-zinc-200 dark:border-zinc-800/80">
+-        <div className="container mx-auto px-6 max-w-5xl flex flex-col sm:flex-row justify-between gap-2 font-mono text-sm text-zinc-600 dark:text-zinc-400">
+-          <p>&copy; {new Date().getFullYear()} Abhijeet Sandip Pachpute</p>
+-          <p>United States</p>
++      <footer className="landscape">
++        <div className="container mx-auto px-6 max-w-5xl">
++          <div>
++            <p>Abhijeet Sandip Pachpute</p>
++            <small>© {new Date().getFullYear()} · United States</small>
++          </div>
++          <nav aria-label="Footer">
++            <ul><li><a href="#work">Projects</a></li><li><a href="#research">Research</a></li><li><a href="/writing">Writing</a></li></ul>
++            <ul><li><a href="#experience">Experience</a></li><li><a href="/Abhijeet_Pachpute_Resume.pdf">Resume ↗</a></li><li><a href="#top">Back to top ↑</a></li></ul>
++          </nav>
+         </div>
+       </footer>
+     </ToastProvider>
+diff --git a/src/components/Contact.tsx b/src/components/Contact.tsx
+index 4241377..440fca6 100644
+--- a/src/components/Contact.tsx
++++ b/src/components/Contact.tsx
+@@ -21,7 +21,7 @@ export function Contact() {
+           index="08"
+           label="Contact"
+           title="Let's talk"
+-          description="I'm looking for AI engineer, ML engineer, and full-stack SWE roles. If you're building something real, I'd like to hear about it. I usually respond within 24 hours."
++          description="I’m open to roles in AI, machine learning and full-stack engineering. Tell me about your team and the problem you’re working on. I usually reply within 24 hours."
+         />
+ 
+         <div className="flex flex-wrap items-center gap-4">
+diff --git a/src/components/Hero.tsx b/src/components/Hero.tsx
+index 3e9402a..e5b6e5b 100644
+--- a/src/components/Hero.tsx
++++ b/src/components/Hero.tsx
+@@ -2,35 +2,13 @@ import { Icon } from './ui/Icon';
+ 
+ export function Hero() {
+   return (
+-    <section className="pt-40 pb-24">
+-      <div className="container mx-auto px-6 max-w-5xl">
+-        {/* Status line — links to the in-progress work */}
+-        <a
+-          href="#building"
+-          className="inline-flex items-center gap-2.5 font-mono text-sm text-zinc-600 dark:text-zinc-400 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors mb-10"
+-        >
+-          <span className="relative flex h-1.5 w-1.5">
+-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60"></span>
+-            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+-          </span>
+-          building now: healthcare-rag
+-        </a>
+-
+-        <h1 className="text-4xl md:text-6xl font-semibold tracking-tight leading-[1.08] text-zinc-950 dark:text-zinc-50 mb-6">
+-          I build AI systems
+-          <br />
+-          <span className="text-zinc-500 dark:text-zinc-400">that hold up in production.</span>
+-        </h1>
+-
+-        <p className="text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed mb-6">
+-          I&apos;m <span className="text-zinc-950 dark:text-zinc-100 font-medium">Abhijeet Sandip Pachpute</span>, an AI engineer at Paxel AI. I ship LLM systems end to end (retrieval, agents, evals) plus the backend engineering that keeps them reliable.
+-        </p>
+-
+-        <p className="font-mono text-sm text-zinc-600 dark:text-zinc-400 mb-10">
+-          MS CS, University of Utah (May 2026, GPA 3.7) · 2 IEEE publications · 3 filed patents
+-        </p>
+-
+-        <div className="flex flex-wrap items-center gap-4 mb-12">
++    <section className="intro" id="top" aria-label="Introduction">
++      <div className="container mx-auto px-6 max-w-5xl intro-grid">
++        <div>
++          <p className="kicker">AI ENGINEER &nbsp; / &nbsp; PAXEL AI</p>
++          <h1>Abhijeet Sandip<br/><em>Pachpute</em></h1>
++          <p className="summary">I build AI systems that hold up in production. At Paxel AI, I work on retrieval, agents and the backend services that keep them reliable.</p>
++        <div className="flex flex-wrap items-center gap-4 mb-7">
+           <a
+             href="#work"
+             className="interactive-button inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-950 text-zinc-50 dark:bg-zinc-50 dark:text-zinc-950 text-sm font-medium"
+@@ -48,7 +26,7 @@ export function Hero() {
+           </a>
+         </div>
+ 
+-        <div className="flex flex-wrap items-center gap-6 text-sm text-zinc-600 dark:text-zinc-400">
++        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-zinc-600 dark:text-zinc-400">
+           <a
+             href="mailto:abhijeetsp21@gmail.com"
+             className="inline-flex items-center gap-2 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
+@@ -84,6 +62,13 @@ export function Hero() {
+             Scholar
+           </a>
+         </div>
++        </div>
++        <div className="sculpture" aria-hidden="true" />
++      </div>
++      <div className="container mx-auto px-6 max-w-5xl credentials">
++        <a href="#building"><span />Building now · healthcare-rag</a>
++        <p>MS CS, University of Utah · May 2026 · GPA 3.7</p>
++        <a href="#research">2 IEEE publications · 3 filed patents ↗</a>
+       </div>
+     </section>
+   );
+diff --git a/src/components/Work.tsx b/src/components/Work.tsx
+index 6e6bda3..fa71d44 100644
+--- a/src/components/Work.tsx
++++ b/src/components/Work.tsx
+@@ -82,7 +82,7 @@ export function Work() {
+           index="01"
+           label="Work"
+           title="Featured projects"
+-          description="Shipped systems with writeups covering the architecture decisions and tradeoffs behind them."
++          description="Explore each system, its results and the engineering decisions behind it."
+         />
+ 
+         {/* Featured showcases */}
