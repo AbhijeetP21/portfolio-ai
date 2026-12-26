@@ -4,7 +4,7 @@ export function About() {
       <div className="container mx-auto px-6 max-w-5xl">
         <div className="max-w-2xl space-y-5 text-zinc-600 dark:text-zinc-400 leading-relaxed">
           <p>
-            I&apos;m Abhijeet Sandip Pachpute, Abhi for short. I&apos;m an AI engineer at Paxel AI, a pharma sales
+            I&apos;m Abhijeet Sandip Pachpute, Abhi for short. I&apos;m a software engineer working on AI at Paxel AI, a pharma sales
             intelligence startup, where I build the governed AI assistant that lets field sales reps ask plain-English
             questions of their own sales data. My background spans applied LLM engineering, full-stack development,
             and security.

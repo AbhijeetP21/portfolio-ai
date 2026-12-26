@@ -16,16 +16,13 @@ const jetbrainsMono = localFont({
   weight: '100 800',
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
-  ? process.env.NEXT_PUBLIC_SITE_URL
-  : process.env.VERCEL_URL
-  ? `https://${process.env.VERCEL_URL}`
-  : 'https://www.abhijeetpachpute.com';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.abhijeetpachpute.com';
+const title = 'Abhijeet Sandip Pachpute · Software Engineer (AI)';
+const description = 'Software engineer building AI agents, retrieval systems, and backend services at Paxel AI. MS in Computer Science from the University of Utah.';
 
 export const metadata: Metadata = {
-  title: 'Abhijeet Sandip Pachpute · AI Engineer',
-  description:
-    'AI engineer building production LLM systems: RAG, agents, evals. MS CS, University of Utah (2026). 2 IEEE publications, 3 patents.',
+  title,
+  description,
   keywords: [
     'Abhijeet Pachpute',
     'Abhijeet Sandip Pachpute',
@@ -50,24 +47,22 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: siteUrl,
-    title: 'Abhijeet Sandip Pachpute · AI Engineer',
-    description:
-      'AI engineer building production LLM systems: RAG, agents, evals. MS CS, University of Utah (2026). 2 IEEE publications, 3 patents.',
+    title,
+    description,
     siteName: 'Abhijeet Sandip Pachpute',
     images: [
       {
         url: `${siteUrl}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: 'Abhijeet Sandip Pachpute · AI Engineer',
+        alt: title,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Abhijeet Sandip Pachpute · AI Engineer',
-    description:
-      'AI engineer building production LLM systems: RAG, agents, evals. MS CS, University of Utah (2026).',
+    title,
+    description,
     images: [`${siteUrl}/og-image.png`],
   },
   robots: {
@@ -96,7 +91,7 @@ export default function RootLayout({
     '@type': 'Person',
     name: 'Abhijeet Sandip Pachpute',
     alternateName: 'Abhi',
-    jobTitle: 'AI Engineer | Software Engineer',
+    jobTitle: 'Software Engineer (AI)',
     url: siteUrl,
     sameAs: [
       'https://linkedin.com/in/abhijeet-pachpute/',
@@ -134,7 +129,7 @@ export default function RootLayout({
         <link rel="manifest" href="/favicon/site.webmanifest" />
       </head>
       <body className="bg-[#fffdf8] text-zinc-900 dark:bg-[#0a1426] dark:text-zinc-300 selection:bg-emerald-500/25 antialiased overflow-x-hidden">
-        <ThemeProvider attribute="class" defaultTheme="light">
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           {children}
         </ThemeProvider>
         <Analytics />

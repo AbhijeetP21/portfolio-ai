@@ -5,7 +5,7 @@ import { Icon } from './ui/Icon';
 export function Research() {
   return (
     <section id="research" className="py-20 border-t border-zinc-200 dark:border-zinc-800/80">
-      <div className="container mx-auto px-6 max-w-5xl">
+      <div id="patents" className="scroll-mt-24 container mx-auto px-6 max-w-5xl">
         <SectionHeading
           title="Publications & patents"
           description="Two IEEE publications and three patent applications from my undergraduate research in applied AI and security."
